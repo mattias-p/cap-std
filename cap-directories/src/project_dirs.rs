@@ -21,6 +21,12 @@ pub struct ProjectDirs {
     inner: directories_next::ProjectDirs,
 }
 
+impl From<directories_next::ProjectDirs> for ProjectDirs {
+    fn from(inner: directories_next::ProjectDirs) -> Self {
+        ProjectDirs { inner }
+    }
+}
+
 impl ProjectDirs {
     /// Creates a `ProjectDirs` struct from values describing the project.
     ///
